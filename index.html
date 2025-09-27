@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dott. Foz, il tuo Informatico di fiducia</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    header {
+      background-color: #0078D7;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background-color: #005A9E;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #003E73;
+    }
+
+    .container {
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      background-color: #0078D7;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Dott. Foz</h1>
+    <p>Il tuo Informatico di fiducia</p>
+  </header>
+
+  <nav>
+    <a href="#servizi">Servizi</a>
+    <a href="chisono.html">Chi sono</a>
+    <a href="contatti.html">Contatti</a>
+	<a href="prenotazioni.html">Prenotazioni</a>
+  </nav>
+
+  <div class="container">
+    <section id="servizi">
+      <h2>💼 Servizi</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Assistenza Tecnica</h3>
+          <p>Riparazione PC, ottimizzazione software, rimozione virus e molto altro.</p>
+        </div>
+        <div class="card">
+          <h3>Sviluppo Web</h3>
+          <p>Realizzazione di siti web responsive, e-commerce e landing page.</p>
+        </div>
+        <div class="card">
+          <h3>Consulenza Informatica</h3>
+          <p>Supporto per aziende e privati nella scelta delle soluzioni digitali.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Dott. Foz - Tutti i diritti riservati</p>
+  </footer>
+
+</body>
+</html>

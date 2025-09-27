@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti - Dott. Foz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    header, footer {
+      background-color: #0078D7;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    nav {
+      background-color: #005A9E;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #003E73;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    form {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    form label {
+      display: block;
+      margin-top: 15px;
+    }
+
+    form input, form textarea, form button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    form button {
+      background-color: #0078D7;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+	  transition: transform 0.3s ease;
+    }
+
+    form button:hover {
+      background-color: #005A9E;
+	  transform: scale(1.05);
+    }
+
+    #formResponse {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      nav {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Contatti</h1>
+    <p>Scrivimi per qualsiasi informazione o richiesta</p>
+  </header>
+
+  <nav>
+    <a href="index.html#servizi">Servizi</a>
+    <a href="chisono.html">Chi sono</a>
+	<a href="contatti.html">Contatti</a>
+    <a href="prenotazioni.html">Prenotazioni</a>
+  </nav>
+
+  <div class="container">
+    <form action="https://script.google.com/macros/s/AKfycbyEytZzRicuHVvNSy7RiYpYZe7gt8ZxppRhI_uQ8LWx0ThGbAN8av7lAjhWr9nVSKo1/exec" method="POST">
+      <label for="nome">Nome:</label>
+      <input type="text" id="nome" name="nome" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="messaggio">Messaggio:</label>
+      <textarea id="messaggio" name="messaggio" rows="5" required></textarea>
+
+      <button type="submit">Invia</button>
+    </form>
+
+    <p id="formResponse"></p>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Dott. Foz - Tutti i diritti riservati</p>
+  </footer>
+
+  <script>
+    const form = document.querySelector("form");
+    const response = document.getElementById("formResponse");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const data = new FormData(form);
+      fetch(form.action, {
+        method: "POST",
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(res => {
+        if (res.ok) {
+          response.textContent = "✅ Messaggio inviato con successo! Ti risponderò al più presto.";
+          form.reset();
+        } else {
+          response.style.color = "red";
+          response.textContent = "❌ Errore nell'invio. Riprova più tardi.";
+        }
+      });
+    });
+  </script>
+
+
+
+
+<script>
+  const form = document.querySelector("form");
+  const response = document.getElementById("formResponse");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Validazione personalizzata
+    const nome = form.nome.value.trim();
+    const email = form.email.value.trim();
+    const messaggio = form.messaggio.value.trim();
+
+    if (!nome || !email || !messaggio) {
+      response.style.color = "red";
+      response.textContent = "❌ Compila tutti i campi obbligatori.";
+      return;
+    }
+
+    // Email valida
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      response.style.color = "red";
+      response.textContent = "❌ Inserisci un'email valida.";
+      return;
+    }
+
+    // Se tutto è ok, invia
+    const data = new FormData(form);
+    fetch(form.action, {
+      method: "POST",
+      body: data,
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(res => {
+      if (res.ok) {
+        response.style.color = "green";
+        response.textContent = "✅ Messaggio inviato con successo! Ti risponderò al più presto.";
+        form.reset();
+      } else {
+        response.style.color = "red";
+        response.textContent = "❌ Errore nell'invio. Riprova più tardi.";
+      }
+    });
+  });
+</script>
+
+
+
+
+</body>
+</html>
